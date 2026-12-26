@@ -19,7 +19,7 @@
     .brand img{width:30px;height:30px;object-fit:contain}
     nav{display:flex;gap:28px;color:#999;font-size:13px}
     nav a{transition:color .2s}nav a:hover{color:white}
-    .hero{min-height:calc(100svh - 74px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:95px 0 80px}
+    .scroll-progress{position:fixed;top:0;left:0;width:100%;height:2px;z-index:30;background:transparent;pointer-events:none}.scroll-progress i{display:block;width:0;height:100%;background:var(--red);box-shadow:0 0 10px #ed001177;transition:width .08s linear}\n    .hero{position:relative;isolation:isolate;min-height:calc(100svh - 74px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:95px 0 80px}\n    .hero:before{content:"";position:absolute;z-index:-1;width:min(65vw,650px);height:min(65vw,650px);border-radius:50%;background:radial-gradient(circle,#ed00110d 0%,#ed001105 42%,transparent 70%);top:8%;left:50%;transform:translateX(-50%);animation:ambient 9s ease-in-out infinite alternate;pointer-events:none}\n    @keyframes ambient{from{opacity:.45;scale:.88}to{opacity:1;scale:1.12}}
     .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#aaa;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
     .dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 12px #ed001177}
     h1{max-width:850px;font-size:clamp(54px,9vw,104px);line-height:.99;letter-spacing:-.085em;margin:27px 0 22px;font-weight:760}
@@ -31,7 +31,7 @@
     .primary{background:var(--red);color:#fff}.primary:hover{background:#ff1727}
     .secondary{border:1px solid #383838;color:#ddd}.secondary:hover{border-color:#777;background:#ffffff08}
     .fine{font-size:11px;color:#686868}
-    .preview{width:min(800px,100%);margin:65px auto 0;text-align:left;transform:perspective(1200px) rotateX(2deg);filter:drop-shadow(0 35px 55px #0009)}
+    .preview{width:min(800px,100%);margin:65px auto 0;text-align:left;transform:perspective(1200px) rotateX(2deg);filter:drop-shadow(0 35px 55px #0009);transition:filter .5s,transform .5s var(--ease)}\n    .preview.is-visible{animation:floatWindow 6s ease-in-out 1s infinite}\n    @keyframes floatWindow{0%,100%{translate:0 0}50%{translate:0 -10px}}
     .window{overflow:hidden;border:1px solid #383838;border-radius:9px;background:#151515}
     .bar{height:35px;background:#1b1b1b;border-bottom:1px solid #2b2b2b;display:flex;align-items:center;gap:8px;padding:0 13px}
     .bar img{width:16px;height:16px}.bar span{font-size:11px;color:#bbb}
@@ -52,7 +52,7 @@
     .section-top p{max-width:330px;margin:0;color:var(--muted);font-size:14px}
     .features{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
     .feature{min-height:178px;padding:25px 23px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s}
-    .feature:hover{background:#ffffff05}
+    .feature{transform:translateY(0);transition:background .3s,transform .4s var(--ease),border-color .3s}\n    .feature:hover{background:#ffffff07;transform:translateY(-7px);border-color:#555}\n    .symbol{display:inline-block;transition:transform .35s var(--ease),color .35s}\n    .feature:hover .symbol{transform:translateY(-3px) rotate(-8deg) scale(1.15);color:#ff4350}
     .symbol{font-size:18px;color:var(--red)}
     .feature h3{font-size:14px;margin:20px 0 5px;font-weight:650}
     .feature p{font-size:12px;color:var(--muted);margin:0;max-width:260px}
@@ -60,7 +60,7 @@
     .download-panel{position:relative;overflow:hidden;border:1px solid #333;border-radius:8px;padding:clamp(28px,6vw,58px);background:linear-gradient(115deg,#1c1c1c,#141414 70%)}
     .download-panel:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff0a;border-radius:50%;right:-100px;top:-140px;box-shadow:0 0 0 35px #ffffff04,0 0 0 70px #ffffff03;pointer-events:none}
     .download-panel .index{display:block}.download-panel h2{max-width:550px;margin:13px 0}.download-panel p{max-width:490px;color:var(--muted);font-size:14px;margin:0}
-    .download-panel .btn{margin-top:25px}
+    .download-panel .btn{margin-top:25px;position:relative;z-index:1;overflow:hidden}\n    .download-panel:after{animation:ringDrift 12s ease-in-out infinite alternate}\n    @keyframes ringDrift{from{transform:translate(-15px,10px) scale(.9)}to{transform:translate(20px,-15px) scale(1.12)}}\n    .primary{position:relative;overflow:hidden}\n    .primary:after{content:"";position:absolute;inset:-50% auto -50% -65%;width:35%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffffff38,transparent);transition:left .65s var(--ease)}\n    .primary:hover:after{left:140%}
     .details{display:grid;grid-template-columns:1fr 1fr;gap:35px 60px;border-top:1px solid var(--line);padding-top:30px}
     .detail h3{font-size:14px;margin:0 0 7px}.detail p{font-size:12px;color:var(--muted);margin:0;max-width:430px}
     .text-link{text-decoration:underline;text-decoration-color:#666;text-underline-offset:3px}
@@ -70,9 +70,9 @@
     [data-reveal="up"]{transform:translateY(38px)}
     [data-reveal="left"]{transform:translateX(-42px)}
     [data-reveal="right"]{transform:translateX(42px)}
-    [data-reveal="zoom"]{transform:scale(.94)}
+    [data-reveal="zoom"]{transform:scale(.94)}\n    [data-reveal="tilt"]{transform:perspective(800px) rotateY(-9deg) translateY(25px)}\n    [data-reveal="blur"]{filter:blur(10px);transform:translateY(22px)}\n    [data-reveal="flip"]{transform:perspective(800px) rotateX(12deg) translateY(25px)}
     [data-reveal="mask"]{clip-path:inset(0 0 100% 0);opacity:1}
-    [data-reveal].is-visible{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+    [data-reveal].is-visible{opacity:1;transform:none;clip-path:inset(0 0 0 0);filter:blur(0)}
     .feature[data-reveal]{transition-duration:.65s}
     @media(max-width:700px){nav{gap:15px;font-size:11px}.hero{min-height:auto;padding:85px 0 65px}section.content{padding:85px 0}.section-top{display:block}.section-top p{margin-top:15px}.features{grid-template-columns:1fr 1fr}.feature{min-height:155px;padding:19px}.details{gap:25px}.preview{margin-top:48px}}
     @media(max-width:460px){nav a:first-child{display:none}.wrap{width:min(100% - 32px,1060px)}h1{font-size:56px}.lead{font-size:15px}.features{grid-template-columns:1fr}.feature{min-height:0}.feature h3{margin-top:12px}.details{grid-template-columns:1fr}.fake-actions{gap:4px}.fake-actions b,.fake-actions strong{padding:8px}.window-body{padding:23px 13px}.download-row{margin-top:17px}}
@@ -86,7 +86,7 @@
   </header>
 
   <main>
-    <section class="hero wrap">
+    <div class="scroll-progress" aria-hidden="true"><i id="scroll-progress-bar"></i></div>\n    <section class="hero wrap">
       <div data-reveal="up">
         <div class="eyebrow"><span class="dot"></span> Um jeito simples de baixar</div>
         <h1>Menos etapas.<br><span>Mais simples.</span></h1>
@@ -94,7 +94,7 @@
         <div class="actions"><a class="btn primary" href="https://github.com/iJonaLee/ancora/releases/latest">↓ &nbsp; Baixar para Windows</a><a class="btn secondary" href="https://github.com/iJonaLee/ancora">Ver no GitHub ↗</a></div>
         <div class="fine">Gratuito · Código aberto · Windows 10 e 11</div>
       </div>
-      <div class="preview" data-reveal="zoom" aria-label="Prévia ilustrativa da interface do Âncora">
+      <div class="preview" data-reveal="tilt" aria-label="Prévia ilustrativa da interface do Âncora">
         <div class="window">
           <div class="bar"><img src="./ancora-logo.svg" alt=""><span>Âncora</span></div>
           <div class="window-body">
@@ -123,7 +123,7 @@
     </section>
 
     <section id="instalar" class="download-section wrap">
-      <div class="download-panel" data-reveal="mask">
+      <div class="download-panel" data-reveal="blur">
         <span class="index">02 / DOWNLOAD</span>
         <h2>Seu próximo download começa aqui.</h2>
         <p>Instale o Âncora no Windows e tenha vídeos e áudios organizados em uma interface simples.</p>
@@ -138,7 +138,7 @@
       </div>
       <div class="details">
         <article class="detail" data-reveal="up"><h3>Compatibilidade</h3><p>Windows 10 atualizado ou Windows 11. A interface utiliza o WebView2 da Microsoft.</p></article>
-        <article class="detail" data-reveal="up"><h3>Instalação</h3><p>O instalador inclui as dependências necessárias, sem exigir que você configure Python ou FFmpeg.</p></article>
+        <article class="detail" data-reveal="flip"><h3>Instalação</h3><p>O instalador inclui as dependências necessárias, sem exigir que você configure Python ou FFmpeg.</p></article>
         <article class="detail" data-reveal="up"><h3>Código aberto</h3><p>Contribuições, sugestões e relatos de problemas são bem-vindos. <a class="text-link" href="https://github.com/iJonaLee/ancora">Abrir repositório ↗</a></p></article>
         <article class="detail" data-reveal="up"><h3>Licença</h3><p>GNU General Public License v3.0 (GPL-3.0-only). Consulte o arquivo LICENSE no GitHub.</p></article>
       </div>
@@ -148,7 +148,7 @@
   <footer><div class="wrap"><span>© Âncora · Projeto de código aberto</span><span>Use com responsabilidade e respeite os direitos dos autores.</span></div></footer>
   <script>
     (() => {
-      const items = document.querySelectorAll('[data-reveal]');
+      const progress = document.getElementById('scroll-progress-bar');\n      let ticking = false;\n      const updateProgress = () => {\n        const max = document.documentElement.scrollHeight - window.innerHeight;\n        progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';\n        ticking = false;\n      };\n      window.addEventListener('scroll', () => { if (!ticking) { window.requestAnimationFrame(updateProgress); ticking = true; } }, {passive:true});\n      updateProgress();\n      const items = document.querySelectorAll('[data-reveal]');
       if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         items.forEach(item => item.classList.add('is-visible'));
         return;

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1010">
+  <meta name="description" content="Âncora — baixe vídeos, áudios e playlists em um aplicativo simples para Windows.">
+  <title>Âncora — Downloads sem complicação</title>
+  <link rel="icon" href="./ancora.ico">
+  <style>
+    :root{color-scheme:dark;--bg:#0b1010;--panel:#111919;--line:#24312e;--text:#edf4ef;--muted:#a0b0a8;--green:#9bd7b0;--green2:#c4f0d0}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b342a 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff0c}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:.02em}
+    .brand img{width:35px;height:35px;object-fit:contain}
+    nav{display:flex;gap:27px;color:var(--muted);font-size:14px}
+    nav a:hover,.text-link:hover{color:var(--green2)}
+    .hero{text-align:center;padding:94px 0 78px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #365344;border-radius:99px;padding:5px 12px;color:var(--green2);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #9bd7b0}
+    h1{font-size:clamp(54px,9vw,88px);line-height:1.02;letter-spacing:-.065em;margin:25px 0 16px;font-weight:720}
+    .lead{max-width:610px;margin:0 auto;color:var(--muted);font-size:18px}
+    .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:32px 0 18px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:9px;font-weight:650;font-size:14px;transition:.2s}
+    .primary{background:var(--green2);color:#102018}.primary:hover{background:#d9f8e1;transform:translateY(-2px)}
+    .secondary{border:1px solid #40514a;background:#ffffff05}.secondary:hover{border-color:var(--green);transform:translateY(-2px)}
+    .fine{font-size:12px;color:#7f9087}
+    .preview{margin:22px auto 0;max-width:780px;border:1px solid #34443d;border-radius:15px;background:linear-gradient(145deg,#17231e,#101615);padding:10px;box-shadow:0 35px 100px #0008}
+    .window{border:1px solid #ffffff12;border-radius:9px;overflow:hidden;background:#111817;text-align:left}
+    .bar{height:35px;background:#1a2420;display:flex;align-items:center;padding:0 13px;gap:6px;border-bottom:1px solid #ffffff0d}
+    .bar i{width:7px;height:7px;border-radius:50%;background:#53665b}
+    .bar span{margin:auto;font-size:10px;color:#84958a;transform:translateX(-10px)}
+    .mock{padding:30px;display:grid;grid-template-columns:1fr 190px;gap:20px;min-height:205px}
+    .mock small{color:var(--green);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+    .mock h3{font-size:20px;margin:7px 0 5px;letter-spacing:-.03em}
+    .mock p{color:#87988e;font-size:12px;margin:0}
+    .fake-input{margin-top:19px;border:1px solid #33423a;border-radius:6px;padding:10px;color:#7e8f85;font-size:11px}
+    .mock-side{border:1px solid #2b3932;border-radius:8px;padding:13px;background:#17211c}
+    .mock-side b{font-size:11px}.mock-side div{margin-top:12px;border-radius:5px;background:#26372e;padding:9px;color:#c1d7c8;font-size:10px}
+    section{padding:70px 0}
+    .section-head{max-width:600px;margin-bottom:28px}
+    .kicker{color:var(--green);font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:700}
+    h2{font-size:clamp(29px,4vw,42px);letter-spacing:-.045em;line-height:1.15;margin:9px 0 10px}
+    .section-head p{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .feature{padding:21px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,#141e1a,#101615)}
+    .feature .symbol{color:var(--green);font-size:19px}
+    .feature h3{font-size:15px;margin:12px 0 5px}
+    .feature p{font-size:13px;color:var(--muted);margin:0}
+    .download-panel{border:1px solid #395344;border-radius:14px;padding:34px;background:linear-gradient(120deg,#17291f,#111a16);display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .download-panel h2{margin-top:0}.download-panel p{margin:0;color:var(--muted);font-size:14px}
+    .download-panel .btn{white-space:nowrap}
+    .details{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .detail{padding:23px;border:1px solid var(--line);border-radius:11px;background:#111817}
+    .detail h3{font-size:15px;margin:0 0 9px}.detail p,.detail li{color:var(--muted);font-size:13px}
+    .detail ul{padding-left:18px;margin:8px 0 0}
+    footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:#7f9087;font-size:12px}
+    footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:700px){nav{gap:14px;font-size:12px}.hero{padding:70px 0 55px}.mock{grid-template-columns:1fr;padding:20px}.mock-side{display:none}.grid{grid-template-columns:1fr 1fr}.download-panel{align-items:flex-start;flex-direction:column}.details{grid-template-columns:1fr}}
+    @media(max-width:440px){nav a:first-child{display:none}.grid{grid-template-columns:1fr}.lead{font-size:16px}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#"><img src="./ancora-logo.svg" alt=""><span>Âncora</span></a>
+    <nav aria-label="Navegação">
+      <a href="#recursos">Recursos</a>
+      <a href="#instalar">Instalação</a>
+      <a href="https://github.com/iJonaLee/ancora">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="eyebrow"><span class="dot"></span> Simples. Local. Direto ao ponto.</div>
+      <h1>Seus downloads.<br>Sem complicação.</h1>
+      <p class="lead">Vídeos, áudios e playlists em um só lugar. O Âncora é um aplicativo para Windows que deixa o processo de baixar conteúdo compatível com o yt-dlp muito mais simples.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/iJonaLee/ancora/releases/latest">↓ &nbsp; Baixar para Windows</a>
+        <a class="btn secondary" href="https://github.com/iJonaLee/ancora">Ver código-fonte ↗</a>
+      </div>
+      <div class="fine">Gratuito · Código aberto · Windows 10 e 11</div>
+
+      <div class="preview" aria-label="Ilustração da janela do aplicativo">
+        <div class="window">
+          <div class="bar"><i></i><i></i><i></i><span>Âncora</span></div>
+          <div class="mock">
+            <div>
+              <small>Seu próximo download</small>
+              <h3>O que você quer baixar?</h3>
+              <p>Cole o link do conteúdo para começar.</p>
+              <div class="fake-input">https://…</div>
+            </div>
+            <div class="mock-side"><b>Preferências</b><div>Formato　 Vídeo</div><div>Qualidade　 Melhor</div><div>Pasta　 Downloads</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos" class="wrap">
+      <div class="section-head">
+        <div class="kicker">O que ele faz</div>
+        <h2>O essencial, bem organizado.</h2>
+        <p>Sem precisar decorar comandos ou abrir um terminal para cada download.</p>
+      </div>
+      <div class="grid">
+        <article class="feature"><div class="symbol">↧</div><h3>Vídeos e áudio</h3><p>Baixe vídeos, extraia áudio em MP3 e salve playlists compatíveis.</p></article>
+        <article class="feature"><div class="symbol">◫</div><h3>Qualidade à sua escolha</h3><p>Selecione a qualidade disponível para o conteúdo.</p></article>
+        <article class="feature"><div class="symbol">▱</div><h3>Sua pasta, suas regras</h3><p>Escolha onde os arquivos serão salvos com o seletor do sistema.</p></article>
+        <article class="feature"><div class="symbol">◎</div><h3>Cookies do navegador</h3><p>Use cookies de um navegador conectado quando o conteúdo exigir conta.</p></article>
+        <article class="feature"><div class="symbol">⟳</div><h3>yt-dlp atualizado</h3><p>Procure atualizações em segundo plano sem reinstalar o aplicativo.</p></article>
+        <article class="feature"><div class="symbol">⌂</div><h3>Dados no seu computador</h3><p>Configurações e histórico ficam no perfil local do usuário.</p></article>
+      </div>
+    </section>
+
+    <section id="instalar" class="wrap">
+      <div class="download-panel">
+        <div><div class="kicker">Comece agora</div><h2>Pronto para usar.</h2><p>Baixe o instalador, execute e abra pelo menu Iniciar. O pacote já inclui as dependências necessárias.</p></div>
+        <a class="btn primary" href="https://github.com/iJonaLee/ancora/releases/latest">Ver últimas versões ↗</a>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head"><div class="kicker">Informações</div><h2>Feito para ser simples também por dentro.</h2></div>
+      <div class="details">
+        <article class="detail"><h3>Compatibilidade</h3><p>Windows 10 atualizado ou Windows 11. A interface utiliza o WebView2 da Microsoft. Se estiver faltando, o aplicativo informa onde obtê-lo.</p></article>
+        <article class="detail"><h3>Instalação sem complicação</h3><p>Não é necessário instalar Python, FFmpeg, Deno ou yt-dlp manualmente. Esses componentes já acompanham o instalador.</p></article>
+        <article class="detail"><h3>Projeto aberto</h3><p>O código-fonte está disponível no GitHub. Contribuições, sugestões e relatos de problemas são bem-vindos.</p><p><a class="text-link" href="https://github.com/iJonaLee/ancora">Abrir repositório ↗</a></p></article>
+        <article class="detail"><h3>Licença</h3><p>O código é distribuído sob a GNU General Public License v3.0 (GPL-3.0-only). Consulte o arquivo LICENSE no repositório.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© Âncora · Projeto de código aberto</span><span>Use com responsabilidade e respeite os direitos dos autores.</span></div></footer>
+</body>
+</html>

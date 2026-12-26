@@ -3,143 +3,166 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141414">
-  <meta name="description" content="Âncora — baixe vídeos, áudios e playlists em um aplicativo simples para Windows.">
-  <title>Âncora — Downloads sem complicação</title>
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Âncora — vídeos e áudios sem complicação.">
+  <title>Âncora — Baixe sem complicação</title>
   <link rel="icon" href="./ancora.ico">
   <style>
-    :root{color-scheme:dark;--bg:#141414;--panel:#202020;--panel2:#252525;--line:#343434;--text:#f5f5f5;--muted:#999;--red:#ed0011;--red-hover:#ff1727;--green:#43c978}
+    :root{color-scheme:dark;--bg:#101010;--surface:#181818;--surface2:#202020;--line:#2b2b2b;--text:#f4f4f4;--muted:#929292;--red:#ed0011;--green:#46c879;--ease:cubic-bezier(.2,.7,.2,1)}
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
     a{color:inherit;text-decoration:none}
-    .wrap{width:min(1080px,calc(100% - 40px));margin:auto}
-    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff0d}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:21px;letter-spacing:-.04em}
-    .brand img{width:35px;height:35px;object-fit:contain}
-    nav{display:flex;gap:27px;color:#aaa;font-size:14px}
-    nav a:hover,.text-link:hover{color:#fff}
-    .hero{text-align:center;padding:88px 0 76px}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #3b3b3b;border-radius:7px;padding:5px 12px;color:#c8c8c8;font-size:12px;letter-spacing:.06em}
-    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #43c97888}
-    h1{font-size:clamp(48px,8vw,78px);line-height:1.04;letter-spacing:-.065em;margin:25px 0 16px;font-weight:780}
-    .lead{max-width:620px;margin:0 auto;color:#999;font-size:18px}
-    .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px 0 17px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:7px;font-weight:700;font-size:14px;transition:background .18s,transform .18s}
-    .primary{background:var(--red);color:white}.primary:hover{background:var(--red-hover);transform:translateY(-2px)}
-    .secondary{border:1px solid #454545;background:#292929;color:#eee}.secondary:hover{background:#353535;transform:translateY(-2px)}
-    .fine{font-size:12px;color:#777}
-    .preview{margin:28px auto 0;max-width:850px;border:1px solid #3b3b3b;border-radius:11px;background:#1b1b1b;padding:7px;box-shadow:0 28px 85px #0008}
-    .window{border:1px solid #303030;border-radius:7px;overflow:hidden;background:#141414;text-align:left}
-    .bar{height:34px;background:#191919;display:flex;align-items:center;padding:0 13px;gap:7px;border-bottom:1px solid #292929}
-    .bar img{width:16px;height:16px;object-fit:contain}.bar span{font-size:11px;color:#ddd}
-    .window-body{padding:34px 7% 29px}
-    .window-body h3{text-align:center;font-size:clamp(22px,4vw,35px);line-height:1.2;letter-spacing:-.04em;margin:8px 0 5px}
-    .window-body>p{text-align:center;color:#999;font-size:13px;margin:0 0 23px}
-    .fake-input{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #ddd;border-radius:7px;padding:8px 8px 8px 15px;color:#777;font-size:12px;min-height:52px}
-    .fake-actions{display:flex;align-items:center;gap:8px}
-    .fake-actions b{background:#3a3a3a;color:#eee;border-radius:5px;padding:8px 12px;font-size:11px}
-    .fake-actions strong{background:var(--red);color:white;border-radius:5px;padding:8px 15px;font-size:11px}
-    .options{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:17px}
-    .options span{background:#292929;border-radius:5px;padding:8px 13px;color:#ddd;font-size:11px}
-    .options .selected{background:var(--red);color:white;font-weight:700}
-    .download-row{display:flex;align-items:center;gap:12px;background:#202020;border-radius:6px;margin-top:28px;padding:12px}
-    .thumb{width:86px;height:49px;border-radius:4px;background:linear-gradient(135deg,#343434,#191919);display:grid;place-items:center;color:#888;font-size:20px}
-    .download-info{flex:1;min-width:0}.download-info b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.download-info small{font-size:11px;color:var(--green)}
-    .progress{height:3px;background:#444;margin-top:8px;border-radius:5px;overflow:hidden}.progress i{display:block;width:100%;height:100%;background:var(--green)}
-    section{padding:68px 0}
-    .section-head{max-width:600px;margin-bottom:27px}
-    .kicker{color:#ff3542;font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:750}
-    h2{font-size:clamp(29px,4vw,42px);letter-spacing:-.045em;line-height:1.15;margin:9px 0 10px}
-    .section-head p{color:var(--muted);margin:0}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-    .feature{padding:21px;border:1px solid var(--line);border-radius:8px;background:#1c1c1c}
-    .feature .symbol{color:#ff3542;font-size:20px}
-    .feature h3{font-size:15px;margin:12px 0 5px}
-    .feature p{font-size:13px;color:var(--muted);margin:0}
-    .download-panel{border:1px solid #393939;border-radius:9px;padding:34px;background:#1d1d1d;display:flex;align-items:center;justify-content:space-between;gap:25px}
-    .download-panel h2{margin-top:0}.download-panel p{margin:0;color:var(--muted);font-size:14px}
-    .download-panel .btn{white-space:nowrap}
-    .details{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-    .detail{padding:23px;border:1px solid var(--line);border-radius:8px;background:#1c1c1c}
-    .detail h3{font-size:15px;margin:0 0 9px}.detail p,.detail li{color:var(--muted);font-size:13px}
-    .detail ul{padding-left:18px;margin:8px 0 0}
-    .text-link{color:#eee;text-decoration:underline;text-decoration-color:#666;text-underline-offset:3px}
-    footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:#777;font-size:12px}
+    .wrap{width:min(1060px,calc(100% - 44px));margin:auto}
+    header{height:74px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;background:#101010dc;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff0b}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:19px;letter-spacing:-.05em}
+    .brand img{width:30px;height:30px;object-fit:contain}
+    nav{display:flex;gap:28px;color:#999;font-size:13px}
+    nav a{transition:color .2s}nav a:hover{color:white}
+    .hero{min-height:calc(100svh - 74px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:95px 0 80px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#aaa;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+    .dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 12px #ed001177}
+    h1{max-width:850px;font-size:clamp(54px,9vw,104px);line-height:.99;letter-spacing:-.085em;margin:27px 0 22px;font-weight:760}
+    h1 span{color:#777}
+    .lead{max-width:560px;margin:0 auto;color:var(--muted);font-size:17px}
+    .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:31px 0 15px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:6px;font-size:13px;font-weight:700;transition:transform .25s var(--ease),background .25s,border-color .25s}
+    .btn:hover{transform:translateY(-3px)}
+    .primary{background:var(--red);color:#fff}.primary:hover{background:#ff1727}
+    .secondary{border:1px solid #383838;color:#ddd}.secondary:hover{border-color:#777;background:#ffffff08}
+    .fine{font-size:11px;color:#686868}
+    .preview{width:min(800px,100%);margin:65px auto 0;text-align:left;transform:perspective(1200px) rotateX(2deg);filter:drop-shadow(0 35px 55px #0009)}
+    .window{overflow:hidden;border:1px solid #383838;border-radius:9px;background:#151515}
+    .bar{height:35px;background:#1b1b1b;border-bottom:1px solid #2b2b2b;display:flex;align-items:center;gap:8px;padding:0 13px}
+    .bar img{width:16px;height:16px}.bar span{font-size:11px;color:#bbb}
+    .window-body{padding:30px 7% 26px}
+    .window-body h3{text-align:center;font-size:clamp(22px,4vw,34px);line-height:1.2;letter-spacing:-.05em;margin:4px 0}
+    .window-body>p{text-align:center;color:#888;font-size:12px;margin:5px 0 22px}
+    .fake-input{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;border:1px solid #bcbcbc;border-radius:6px;padding:7px 7px 7px 14px;color:#777;font-size:12px}
+    .fake-actions{display:flex;align-items:center;gap:7px}.fake-actions b,.fake-actions strong{border-radius:5px;padding:8px 12px;font-size:10px}.fake-actions b{background:#383838;color:#eee}.fake-actions strong{background:var(--red);color:white}
+    .options{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:15px}.options span{padding:7px 11px;background:#292929;border-radius:5px;color:#bbb;font-size:10px}.options .selected{background:var(--red);color:white}
+    .download-row{display:flex;align-items:center;gap:12px;margin-top:23px;padding:11px;background:#202020;border-radius:5px}
+    .thumb{width:75px;height:43px;border-radius:3px;background:linear-gradient(135deg,#393939,#191919);display:grid;place-items:center;color:#999}
+    .download-info{flex:1;min-width:0}.download-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}.download-info small{font-size:10px;color:var(--green)}
+    .progress{height:2px;background:#444;margin-top:7px}.progress i{display:block;width:100%;height:100%;background:var(--green)}
+    section.content{padding:115px 0}
+    .section-top{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:42px}
+    .index{font-size:11px;color:var(--red);letter-spacing:.12em}
+    h2{font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.07em;margin:10px 0 0;font-weight:720}
+    .section-top p{max-width:330px;margin:0;color:var(--muted);font-size:14px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .feature{min-height:178px;padding:25px 23px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s}
+    .feature:hover{background:#ffffff05}
+    .symbol{font-size:18px;color:var(--red)}
+    .feature h3{font-size:14px;margin:20px 0 5px;font-weight:650}
+    .feature p{font-size:12px;color:var(--muted);margin:0;max-width:260px}
+    .download-section{padding:70px 0 120px}
+    .download-panel{position:relative;overflow:hidden;border:1px solid #333;border-radius:8px;padding:clamp(28px,6vw,58px);background:linear-gradient(115deg,#1c1c1c,#141414 70%)}
+    .download-panel:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff0a;border-radius:50%;right:-100px;top:-140px;box-shadow:0 0 0 35px #ffffff04,0 0 0 70px #ffffff03;pointer-events:none}
+    .download-panel .index{display:block}.download-panel h2{max-width:550px;margin:13px 0}.download-panel p{max-width:490px;color:var(--muted);font-size:14px;margin:0}
+    .download-panel .btn{margin-top:25px}
+    .details{display:grid;grid-template-columns:1fr 1fr;gap:35px 60px;border-top:1px solid var(--line);padding-top:30px}
+    .detail h3{font-size:14px;margin:0 0 7px}.detail p{font-size:12px;color:var(--muted);margin:0;max-width:430px}
+    .text-link{text-decoration:underline;text-decoration-color:#666;text-underline-offset:3px}
+    footer{border-top:1px solid #ffffff12;padding:25px 0 32px;color:#777;font-size:11px}
     footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    @media(max-width:700px){nav{gap:14px;font-size:12px}.hero{padding:65px 0 50px}.grid{grid-template-columns:1fr 1fr}.download-panel{align-items:flex-start;flex-direction:column}.details{grid-template-columns:1fr}.window-body{padding:25px 5%}.thumb{width:65px}}
-    @media(max-width:440px){nav a:first-child{display:none}.grid{grid-template-columns:1fr}.lead{font-size:16px}.fake-input{padding-left:10px}.fake-actions{gap:5px}.fake-actions b,.fake-actions strong{padding:8px;font-size:10px}}
+    [data-reveal]{opacity:0;transition:opacity .8s var(--ease),transform .8s var(--ease),clip-path .9s var(--ease);transition-delay:var(--delay,0ms)}
+    [data-reveal="up"]{transform:translateY(38px)}
+    [data-reveal="left"]{transform:translateX(-42px)}
+    [data-reveal="right"]{transform:translateX(42px)}
+    [data-reveal="zoom"]{transform:scale(.94)}
+    [data-reveal="mask"]{clip-path:inset(0 0 100% 0);opacity:1}
+    [data-reveal].is-visible{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+    .feature[data-reveal]{transition-duration:.65s}
+    @media(max-width:700px){nav{gap:15px;font-size:11px}.hero{min-height:auto;padding:85px 0 65px}section.content{padding:85px 0}.section-top{display:block}.section-top p{margin-top:15px}.features{grid-template-columns:1fr 1fr}.feature{min-height:155px;padding:19px}.details{gap:25px}.preview{margin-top:48px}}
+    @media(max-width:460px){nav a:first-child{display:none}.wrap{width:min(100% - 32px,1060px)}h1{font-size:56px}.lead{font-size:15px}.features{grid-template-columns:1fr}.feature{min-height:0}.feature h3{margin-top:12px}.details{grid-template-columns:1fr}.fake-actions{gap:4px}.fake-actions b,.fake-actions strong{padding:8px}.window-body{padding:23px 13px}.download-row{margin-top:17px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}[data-reveal]{opacity:1;transform:none;clip-path:none}}
   </style>
 </head>
 <body>
   <header class="wrap">
     <a class="brand" href="#"><img src="./ancora-logo.svg" alt=""><span>Âncora</span></a>
-    <nav aria-label="Navegação">
-      <a href="#recursos">Recursos</a>
-      <a href="#instalar">Instalação</a>
-      <a href="https://github.com/iJonaLee/ancora">GitHub ↗</a>
-    </nav>
+    <nav aria-label="Navegação"><a href="#recursos">Recursos</a><a href="#instalar">Download</a><a href="https://github.com/iJonaLee/ancora">GitHub ↗</a></nav>
   </header>
 
   <main>
     <section class="hero wrap">
-      <div class="eyebrow"><span class="dot"></span> Simples. Local. Direto ao ponto.</div>
-      <h1>O que você quer baixar?</h1>
-      <p class="lead">Vídeos, áudios e playlists em um só lugar. Cole o link, escolha suas opções e deixe o Âncora cuidar do resto.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://github.com/iJonaLee/ancora/releases/latest">↓ &nbsp; Baixar para Windows</a>
-        <a class="btn secondary" href="https://github.com/iJonaLee/ancora">Ver código-fonte ↗</a>
+      <div data-reveal="up">
+        <div class="eyebrow"><span class="dot"></span> Um jeito simples de baixar</div>
+        <h1>Menos etapas.<br><span>Mais simples.</span></h1>
+        <p class="lead">Vídeos, áudios e playlists em um só lugar. Cole o link, escolha o formato e pronto.</p>
+        <div class="actions"><a class="btn primary" href="https://github.com/iJonaLee/ancora/releases/latest">↓ &nbsp; Baixar para Windows</a><a class="btn secondary" href="https://github.com/iJonaLee/ancora">Ver no GitHub ↗</a></div>
+        <div class="fine">Gratuito · Código aberto · Windows 10 e 11</div>
       </div>
-      <div class="fine">Gratuito · Código aberto · Windows 10 e 11</div>
-
-      <div class="preview" aria-label="Prévia ilustrativa da interface do Âncora">
+      <div class="preview" data-reveal="zoom" aria-label="Prévia ilustrativa da interface do Âncora">
         <div class="window">
           <div class="bar"><img src="./ancora-logo.svg" alt=""><span>Âncora</span></div>
           <div class="window-body">
-            <h3>O que você quer baixar?</h3>
-            <p>Cole o link de um vídeo ou playlist.</p>
+            <h3>O que você quer baixar?</h3><p>Cole o link de um vídeo ou playlist.</p>
             <div class="fake-input"><span>https://</span><div class="fake-actions"><b>Colar</b><strong>Baixar</strong></div></div>
             <div class="options"><span class="selected">Vídeo</span><span>Só áudio</span><span>1080p　⌄</span><span>◯ Playlist inteira</span></div>
-            <div class="download-row"><div class="thumb">▶</div><div class="download-info"><b>Seu próximo download aparece aqui</b><small>● Concluído</small><div class="progress"><i></i></div></div></div>
+            <div class="download-row"><div class="thumb">▶</div><div class="download-info"><b>Seu download aparece aqui</b><small>● Concluído</small><div class="progress"><i></i></div></div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="recursos" class="wrap">
-      <div class="section-head">
-        <div class="kicker">O que ele faz</div>
-        <h2>O essencial, sem complicação.</h2>
-        <p>Uma interface direta para você baixar o que precisa, sem ter que lidar com comandos.</p>
+    <section id="recursos" class="content wrap">
+      <div class="section-top" data-reveal="left">
+        <div><span class="index">01 / RECURSOS</span><h2>Só o que importa.</h2></div>
+        <p>Uma ferramenta direta ao ponto, com os controles que você realmente precisa.</p>
       </div>
-      <div class="grid">
-        <article class="feature"><div class="symbol">↧</div><h3>Vídeos e áudio</h3><p>Baixe vídeos, extraia áudio em MP3 e salve playlists compatíveis.</p></article>
-        <article class="feature"><div class="symbol">◫</div><h3>Qualidade à sua escolha</h3><p>Selecione a qualidade disponível para o conteúdo.</p></article>
-        <article class="feature"><div class="symbol">▱</div><h3>Sua pasta, suas regras</h3><p>Escolha onde os arquivos serão salvos com o seletor do sistema.</p></article>
-        <article class="feature"><div class="symbol">◎</div><h3>Cookies do navegador</h3><p>Use cookies de um navegador conectado quando o conteúdo exigir conta.</p></article>
-        <article class="feature"><div class="symbol">⟳</div><h3>yt-dlp atualizado</h3><p>Procure atualizações em segundo plano sem reinstalar o aplicativo.</p></article>
-        <article class="feature"><div class="symbol">⌂</div><h3>Dados no seu computador</h3><p>Configurações e histórico ficam no perfil local do usuário.</p></article>
-      </div>
-    </section>
-
-    <section id="instalar" class="wrap">
-      <div class="download-panel">
-        <div><div class="kicker">Comece agora</div><h2>Pronto para usar.</h2><p>Baixe o instalador, execute e abra pelo menu Iniciar. O pacote já inclui as dependências necessárias.</p></div>
-        <a class="btn primary" href="https://github.com/iJonaLee/ancora/releases/latest">Ver últimas versões ↗</a>
+      <div class="features">
+        <article class="feature" data-reveal="up" style="--delay:0ms"><div class="symbol">↧</div><h3>Vídeos e áudio</h3><p>Baixe vídeos, extraia áudio em MP3 e salve playlists compatíveis.</p></article>
+        <article class="feature" data-reveal="up" style="--delay:80ms"><div class="symbol">◫</div><h3>Qualidade</h3><p>Escolha a qualidade disponível para cada conteúdo.</p></article>
+        <article class="feature" data-reveal="up" style="--delay:160ms"><div class="symbol">▱</div><h3>Suas pastas</h3><p>Defina onde seus arquivos serão salvos.</p></article>
+        <article class="feature" data-reveal="up" style="--delay:0ms"><div class="symbol">◎</div><h3>Cookies do navegador</h3><p>Use cookies quando o conteúdo exigir uma conta.</p></article>
+        <article class="feature" data-reveal="up" style="--delay:80ms"><div class="symbol">⟳</div><h3>Atualizações</h3><p>O yt-dlp pode ser atualizado em segundo plano.</p></article>
+        <article class="feature" data-reveal="up" style="--delay:160ms"><div class="symbol">⌂</div><h3>Local no seu PC</h3><p>Configurações e histórico ficam no seu computador.</p></article>
       </div>
     </section>
 
-    <section class="wrap">
-      <div class="section-head"><div class="kicker">Informações</div><h2>Feito para ser simples também por dentro.</h2></div>
+    <section id="instalar" class="download-section wrap">
+      <div class="download-panel" data-reveal="mask">
+        <span class="index">02 / DOWNLOAD</span>
+        <h2>Seu próximo download começa aqui.</h2>
+        <p>Instale o Âncora no Windows e tenha vídeos e áudios organizados em uma interface simples.</p>
+        <a class="btn primary" href="https://github.com/iJonaLee/ancora/releases/latest">Baixar Âncora ↗</a>
+      </div>
+    </section>
+
+    <section class="content wrap">
+      <div class="section-top" data-reveal="right">
+        <div><span class="index">03 / SOBRE O PROJETO</span><h2>Simples por fora.<br>Aberto por dentro.</h2></div>
+        <p>Um projeto independente, com código disponível para quem quiser conhecer, sugerir ou contribuir.</p>
+      </div>
       <div class="details">
-        <article class="detail"><h3>Compatibilidade</h3><p>Windows 10 atualizado ou Windows 11. A interface utiliza o WebView2 da Microsoft. Se estiver faltando, o aplicativo informa onde obtê-lo.</p></article>
-        <article class="detail"><h3>Instalação sem complicação</h3><p>Não é necessário instalar Python, FFmpeg, Deno ou yt-dlp manualmente. Esses componentes já acompanham o instalador.</p></article>
-        <article class="detail"><h3>Projeto aberto</h3><p>O código-fonte está disponível no GitHub. Contribuições, sugestões e relatos de problemas são bem-vindos.</p><p><a class="text-link" href="https://github.com/iJonaLee/ancora">Abrir repositório ↗</a></p></article>
-        <article class="detail"><h3>Licença</h3><p>O código é distribuído sob a GNU General Public License v3.0 (GPL-3.0-only). Consulte o arquivo LICENSE no repositório.</p></article>
+        <article class="detail" data-reveal="up"><h3>Compatibilidade</h3><p>Windows 10 atualizado ou Windows 11. A interface utiliza o WebView2 da Microsoft.</p></article>
+        <article class="detail" data-reveal="up"><h3>Instalação</h3><p>O instalador inclui as dependências necessárias, sem exigir que você configure Python ou FFmpeg.</p></article>
+        <article class="detail" data-reveal="up"><h3>Código aberto</h3><p>Contribuições, sugestões e relatos de problemas são bem-vindos. <a class="text-link" href="https://github.com/iJonaLee/ancora">Abrir repositório ↗</a></p></article>
+        <article class="detail" data-reveal="up"><h3>Licença</h3><p>GNU General Public License v3.0 (GPL-3.0-only). Consulte o arquivo LICENSE no GitHub.</p></article>
       </div>
     </section>
   </main>
 
   <footer><div class="wrap"><span>© Âncora · Projeto de código aberto</span><span>Use com responsabilidade e respeite os direitos dos autores.</span></div></footer>
+  <script>
+    (() => {
+      const items = document.querySelectorAll('[data-reveal]');
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        items.forEach(item => item.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0.14, rootMargin: '0px 0px -45px 0px'});
+      items.forEach(item => observer.observe(item));
+    })();
+  </script>
 </body>
 </html>
